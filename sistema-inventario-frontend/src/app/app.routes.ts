@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { PublicLayout } from './layouts/public-layout/public-layout';
 import { Inicio } from './pages/inicio/inicio';
-import { Productos } from './pages/productos/productos';
+import { ProductosComponent } from './pages/productos/productos.component';
 import { Login } from './pages/login/login';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
@@ -16,7 +16,7 @@ export const routes: Routes = [
         children: [
             { path: '', redirectTo: 'inicio', pathMatch: 'full' },
             { path: 'inicio', component: Inicio },
-            { path: 'productos', component: Productos },
+            { path: 'productos', component: ProductosComponent },
         ]
     },
 

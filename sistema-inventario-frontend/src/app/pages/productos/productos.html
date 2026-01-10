@@ -1,1 +1,64 @@
-<p>productos works!</p>
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="display-5 text-dark font-weight-bold">Nuestro Catálogo</h2>
+      <p class="text-muted">Inventario actualizado en tiempo real desde el servidor.</p>
+      <hr />
+    </div>
+  </div>
+
+  <div class="row">
+    @if (cargando) {
+    <div class="col-12 text-center my-5">
+      <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-3 text-secondary">Consultando productos en el servidor...</p>
+    </div>
+    } @else { @for (p of listaProductos; track p.id) {
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm border-0 transition-hover">
+        <img
+          [src]="p.imagenUrl || 'https://placehold.co/600x400?text=Producto'"
+          class="card-img-top"
+          alt="{{ p.nombre }}"
+          style="height: 200px; object-fit: cover"
+        />
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title text-primary mb-2">{{ p.nombre }}</h5>
+            <span
+              class="badge"
+              [class.bg-success]="p.stockActual > 0"
+              [class.bg-danger]="p.stockActual <= 0"
+            >
+              {{ p.stockActual > 0 ? 'En Stock' : 'Agotado' }}
+            </span>
+          </div>
+          <p class="card-text text-muted small">{{ p.descripcion }}</p>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="h4 mb-0 text-dark">${{ p.precio }}</span>
+            <small class="text-muted">Stock: {{ p.stockActual }}</small>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-top-0 pb-3">
+          <button class="btn btn-outline-primary w-100" [disabled]="p.stockActual <= 0">
+            <i class="bi bi-cart-plus me-2"></i>Ver detalles
+          </button>
+        </div>
+      </div>
+    </div>
+    } @empty {
+    <div class="col-12 text-center my-5">
+      <div class="alert alert-light shadow-sm py-5">
+        <i class="bi bi-box-seam display-1 text-muted"></i>
+        <h4 class="mt-3">No se encontraron productos</h4>
+        <p class="text-muted">Parece que el inventario está vacío actualmente.</p>
+        <button class="btn btn-primary" (click)="cargarProductos()">
+          <i class="bi bi-arrow-clockwise me-2"></i>Reintentar
+        </button>
+      </div>
+    </div>
+    } }
+  </div>
+</div>
