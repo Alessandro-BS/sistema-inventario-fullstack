@@ -1,1 +1,100 @@
-<p>inventario-lista works!</p>
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3 mb-0 text-gray-800">Gestión de Inventario</h2>
+    <button class="btn btn-primary shadow-sm" routerLink="/admin/inventario/nuevo">
+      <i class="bi bi-plus-lg me-2"></i>Nuevo Producto
+    </button>
+  </div>
+
+  <div class="card shadow border-0">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Stock Actual</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of productos; track p.id) {
+            <tr>
+              <td>
+                <span class="text-muted fw-bold">#{{ p.id }}</span>
+              </td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <img
+                    [src]="p.imagenUrl || 'https://placehold.co/50x50'"
+                    class="rounded me-3"
+                    width="40"
+                    height="40"
+                    style="object-fit: cover"
+                  />
+                  <div>
+                    <div class="fw-bold">{{ p.nombre }}</div>
+                    <small
+                      class="text-muted text-truncate"
+                      style="max-width: 150px; display: block"
+                      >{{ p.descripcion }}</small
+                    >
+                  </div>
+                </div>
+              </td>
+              <td>${{ p.precio }}</td>
+              <td>
+                <span
+                  [class]="p.stockActual <= p.stockMinimo ? 'text-danger fw-bold' : 'text-dark'"
+                >
+                  {{ p.stockActual }}
+                </span>
+                <small class="text-muted ms-1">(Mín: {{ p.stockMinimo }})</small>
+              </td>
+              <td>
+                @if (p.stockActual <= p.stockMinimo) {
+                <span class="badge bg-danger-subtle text-danger border border-danger"
+                  >Stock Bajo</span
+                >
+                } @else {
+                <span class="badge bg-success-subtle text-success border border-success"
+                  >Óptimo</span
+                >
+                }
+              </td>
+              <td class="text-center">
+                <div class="btn-group shadow-sm">
+                  <button
+                    class="btn btn-sm btn-outline-secondary"
+                    (click)="editarProducto(p.id!)"
+                    title="Editar"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="eliminarProducto(p.id!)"
+                    title="Eliminar"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="6" class="text-center py-5 text-muted">
+                <i class="bi bi-inbox display-4 d-block mb-3"></i>
+                No hay productos registrados en el sistema.
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
