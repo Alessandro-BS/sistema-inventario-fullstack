@@ -1,1 +1,35 @@
-<p>login works!</p>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh">
+  <div class="card shadow-lg border-0" style="max-width: 400px; width: 100%">
+    <div class="card-body p-5">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-circle display-1 text-primary"></i>
+        <h2 class="fw-bold mt-2">Panel Admin</h2>
+        <p class="text-muted">Ingresa tus credenciales para gestionar el stock</p>
+      </div>
+
+      <form (submit)="onLogin($event)">
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" placeholder="admin" required />
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Contraseña</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" placeholder="****" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2">
+          Iniciar Sesión <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a routerLink="/" class="text-decoration-none small">Volver al catálogo</a>
+      </div>
+    </div>
+  </div>
+</div>
